@@ -1,0 +1,195 @@
+.trip-card {
+  display: flex;
+  gap: 36px;
+  align-items: flex-start;
+  padding: 40px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.trip-card:first-child {
+  padding-top: 0;
+}
+
+.trip-card:last-child {
+  border-bottom: none;
+}
+
+.trip-main-image {
+  flex: 0 0 320px;
+  height: 224px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #f9fafb;
+  cursor: pointer;
+}
+
+.trip-main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.trip-main-image:hover img {
+  transform: scale(1.03);
+}
+
+.trip-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.trip-title a {
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: #111827;
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+.trip-title a:hover {
+  color: #2f9bd6;
+}
+
+.trip-description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.read-more-link {
+  font-size: 0.9rem;
+  color: #2f9bd6;
+  text-decoration: none;
+  width: fit-content;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.read-more-link:hover {
+  border-bottom-color: #2f9bd6;
+}
+
+.trip-tags {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.tag-button {
+  background-color: #f3f9fc;
+  border: 1px solid #e0f0f8;
+  color: #2f9bd6;
+  border-radius: 999px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.tag-button:hover {
+  background-color: #2f9bd6;
+  border-color: #2f9bd6;
+  color: #ffffff;
+}
+
+.trip-sub-images {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.trip-sub-images img {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+  object-fit: cover;
+  background-color: #f9fafb;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.trip-sub-images img:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 768px) {
+  .trip-card {
+    flex-direction: column;
+    gap: 18px;
+    padding: 28px 0;
+  }
+
+  .trip-main-image {
+    width: 100%;
+    flex: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-radius: 14px;
+  }
+
+  .trip-content {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .trip-title a {
+    font-size: 1.2rem;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+  }
+
+  .trip-description {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .read-more-link {
+    font-size: 0.92rem;
+    padding: 2px 0;
+  }
+
+  .trip-tags {
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .tag-button {
+    padding: 6px 14px;
+    font-size: 0.82rem;
+  }
+
+  .trip-sub-images {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .trip-sub-images img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trip-title a {
+    font-size: 1.12rem;
+  }
+
+  .trip-sub-images {
+    gap: 8px;
+  }
+}
