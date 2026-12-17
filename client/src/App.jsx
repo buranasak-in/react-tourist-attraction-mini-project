@@ -162,7 +162,7 @@ function App() {
             onClick={closeLightbox}
             aria-label="ปิดหน้าต่างรูปภาพ"
           >
-            &times;
+            &times;{/* HTML entity */}
           </button>
 
           {lightbox.photos.length > 1 && (
@@ -172,7 +172,7 @@ function App() {
               onClick={showPrev}
               aria-label="รูปก่อนหน้า"
             >
-              &#8249;
+              &#8249;{/* HTML entity */}
             </button>
           )}
 
@@ -200,7 +200,7 @@ function App() {
               onClick={showNext}
               aria-label="รูปถัดไป"
             >
-              &#8250;
+              &#8250;{/* HTML entity */}
             </button>
           )}
         </div>
