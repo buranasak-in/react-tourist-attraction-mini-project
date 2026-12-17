@@ -1,3 +1,4 @@
+import { useState, useEffect, useRef } from "react";
 import { truncateText } from "../utils/textFormat";
 import "../styles/TripCard.css";
 
@@ -7,10 +8,58 @@ function formatTagPrefix(index, total) {
   return "";
 }
 
+async function copyToClipboard(text) {
+  if (!text) return false;
+
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const copied = document.execCommand("copy");
+  document.body.removeChild(textarea);
+  return copied;
+}
+
 function TripCard({ trip, onSelectTag, onSelectPhoto }) {
+  const [copied, setCopied] = useState(false);
+  const timeoutRef = useRef(null);
+
   const mainPhoto = trip.photos?.[0];
   const subPhotos = trip.photos?.slice(1, 4) ?? [];
   const tags = trip.tags ?? [];
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
+  const handleCopyLink = async () => {
+    try {
+      const success = await copyToClipboard(trip.url);
+      if (!success) return;
+
+      setCopied(true);
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        setCopied(false);
+      }, 1500);
+    } catch (error) {
+      console.error("Failed to copy link:", error);
+    }
+  };
 
   return (
     <article className="trip-card">
@@ -56,18 +105,30 @@ function TripCard({ trip, onSelectTag, onSelectPhoto }) {
           ))}
         </div>
 
-        {subPhotos.length > 0 && (
-          <div className="trip-sub-images">
-            {subPhotos.map((photo, index) => (
-              <img
-                key={`${trip.eid}-sub-${index}`}
-                src={photo}
-                alt={`${trip.title} ${index + 1}`}
-                onClick={() => onSelectPhoto(trip.photos, index + 1, trip.title)}
-              />
-            ))}
-          </div>
-        )}
+        <div className="trip-media-footer">
+          {subPhotos.length > 0 && (
+            <div className="trip-sub-images">
+              {subPhotos.map((photo, index) => (
+                <img
+                  key={`${trip.eid}-sub-${index}`}
+                  src={photo}
+                  alt={`${trip.title} ${index + 1}`}
+                  onClick={() =>
+                    onSelectPhoto(trip.photos, index + 1, trip.title)
+                  }
+                />
+              ))}
+            </div>
+          )}
+
+          <button
+            type="button"
+            className={`copy-link-button ${copied ? "is-copied" : ""}`}
+            onClick={handleCopyLink}
+          >
+            {copied ? "คัดลอกแล้ว ✓" : "คัดลอกลิงก์"}
+          </button>
+        </div>
       </div>
     </article>
   );

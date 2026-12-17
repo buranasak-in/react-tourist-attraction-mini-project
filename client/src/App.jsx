@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
 import { getTrips } from "./api/tripsApi";
-import SearchBar from "./Components/SearchBar";
-import TripCard from "./Components/TripCard";
-import PhotoLightbox from "./Components/PhotoLightbox";
+import { appendUniqueKeyword } from "./utils/searchKeywords";
+import SearchBar from "./components/SearchBar";
+import TripCard from "./components/TripCard";
+import PhotoLightbox from "./components/PhotoLightbox";
 import "./App.css";
 
 function App() {
   const [searchText, setSearchText] = useState("");
   const [trips, setTrips] = useState([]);
-  
+
   const [lightbox, setLightbox] = useState(null);
 
   useEffect(() => {
@@ -34,6 +35,10 @@ function App() {
     };
   }, [searchText]);
 
+  const handleSelectTag = (tag) => {
+    setSearchText((prev) => appendUniqueKeyword(prev, tag));
+  };
+
   const handleOpenLightbox = (photos, index, title) => {
     if (!photos || photos.length === 0) return;
     setLightbox({ photos, index, title });
@@ -47,7 +52,7 @@ function App() {
     setLightbox((prev) => (prev ? { ...prev, index: nextIndex } : null));
   };
 
-  
+
   return (
     <div className="App">
       <header className="header">
@@ -60,7 +65,7 @@ function App() {
           <TripCard
             key={trip.eid}
             trip={trip}
-            onSelectTag={setSearchText}
+            onSelectTag={handleSelectTag}
             onSelectPhoto={handleOpenLightbox}
           />
         ))}
